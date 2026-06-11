@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Derbyshire Pantry | Premium Coffee & Artisan Delicatessen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f7f1e7;
+            color: #3b2a1f;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* 导航栏 - Logo 更大更醒目 */
+        .site-header {
+            position: sticky;
+            top: 0;
+            background: rgba(247, 241, 231, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(59, 42, 31, 0.12);
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* 新 Logo 设计 - 带图案 */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            min-width: 320px;
+        }
+
+        .logo-icon {
+            width: 76px;
+            height: 76px;
+            background: radial-gradient(circle at 35% 25%, #6f5746 0%, #3b2a1f 58%, #24170f 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 10px 24px rgba(59, 42, 31, 0.16);
+            border: 2px solid #dcc8ab;
+            flex: 0 0 auto;
+        }
+
+        .logo-icon::after {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border-radius: 50%;
+            border: 1px solid rgba(220, 200, 171, 0.6);
+            pointer-events: none;
+        }
+
+        .logo-icon svg {
+            width: 58px;
+            height: 58px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-text {
+            font-size: 1.55rem;
+            font-weight: 700;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            letter-spacing: -0.2px;
+            color: #3b2a1f;
+            line-height: 0.95;
+        }
+
+        .brand-text span {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.68rem;
+            letter-spacing: 1.4px;
+            color: #586446;
+            display: block;
+            margin-top: 0.42rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.45rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #3b2a1f;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.3px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #586446;
+        }
+
+        .nav-cta {
+            background: #586446;
+            color: #fffaf1;
+            padding: 0.7rem 1.5rem;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            transition: transform 0.2s, background 0.2s;
+            display: inline-block;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            background: #4a5a3a;
+        }
+
+        /* 按钮通用 */
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.8rem;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            transition: transform 0.2s;
+        }
+
+        .button.primary {
+            background: #586446;
+            color: #fffaf1;
+        }
+
+        .button.secondary {
+            border: 1px solid rgba(59, 42, 31, 0.25);
+            color: #3b2a1f;
+            background: transparent;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* 区块 */
+        .section {
+            padding: 4rem 0;
+            border-top: 1px solid rgba(59, 42, 31, 0.08);
+        }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            min-height: 85vh;
+            padding: 2rem 0;
+        }
+
+        .eyebrow {
+            color: #586446;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3.8rem;
+            line-height: 1.05;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 700;
+            max-width: 14ch;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            line-height: 1.2;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+
+        .hero-lede {
+            margin-top: 1.2rem;
+            color: #6f5746;
+            font-size: 1.05rem;
+            max-width: 36rem;
+            line-height: 1.55;
+        }
+
+        .hero-actions {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .image-frame {
+            background: rgba(255, 250, 241, 0.6);
+            border: 1px solid rgba(59, 42, 31, 0.1);
+            box-shadow: 0 20px 40px rgba(59, 42, 31, 0.08);
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .hero-image {
+            aspect-ratio: 4/5;
+        }
+
+        .hero-image img, .event-image img, .menu-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .story {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            color: #6f5746;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .values {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            margin-top: 2rem;
+        }
+
+        .values article {
+            border: 1px solid rgba(59, 42, 31, 0.1);
+            padding: 1.5rem;
+            background: rgba(255, 250, 241, 0.6);
+            transition: transform 0.2s;
+        }
+
+        .values article:hover {
+            transform: translateY(-4px);
+            background: #fffaf1;
+        }
+
+        .values p {
+            margin-top: 0.6rem;
+            color: #6f5746;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .values h3 {
+            font-size: 1.05rem;
+        }
+
+        /* Menu - 重新平衡左右 */
+        .menu-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .menu-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .menu-panel {
+            border: 1px solid rgba(59, 42, 31, 0.1);
+            padding: 1.8rem;
+            background: rgba(255, 250, 241, 0.7);
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .menu-panel h3 {
+            font-size: 1.3rem;
+            border-bottom: 2px solid #dcc8ab;
+            display: inline-block;
+            padding-bottom: 0.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .menu-panel-intro {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: #6f5746;
+            margin-top: -0.15rem;
+        }
+
+        .menu-panel.olive {
+            background: #343d2d;
+            color: #fffaf1;
+        }
+
+        .menu-panel.olive h3 {
+            border-bottom-color: #dcc8ab;
+        }
+
+        .menu-panel.olive .menu-item {
+            border-top-color: rgba(255, 250, 241, 0.2);
+        }
+
+        .menu-panel.olive span {
+            color: rgba(255, 250, 241, 0.8);
+        }
+
+        .menu-panel.olive .menu-panel-intro,
+        .menu-panel.olive .menu-price,
+        .menu-panel.olive .menu-note {
+            color: rgba(255, 250, 241, 0.78);
+        }
+
+        .menu-item {
+            border-top: 1px solid rgba(59, 42, 31, 0.1);
+            padding-top: 0.95rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .menu-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.8rem;
+        }
+
+        .menu-item strong {
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .menu-price {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #586446;
+            white-space: nowrap;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .menu-item span {
+            font-size: 0.88rem;
+            color: #6f5746;
+            line-height: 1.5;
+        }
+
+        .menu-note {
+            margin-top: 0.6rem;
+            padding-top: 0.9rem;
+            border-top: 1px dashed rgba(59, 42, 31, 0.16);
+            font-size: 0.84rem;
+            color: #6f5746;
+            line-height: 1.5;
+        }
+
+        .menu-panel.olive .menu-item span {
+            color: rgba(255, 250, 241, 0.72);
+        }
+
+        .menu-img {
+            aspect-ratio: 1/1;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .menu-img-label {
+            position: absolute;
+            left: 1rem;
+            bottom: 1rem;
+            background: rgba(59, 42, 31, 0.72);
+            color: #fffaf1;
+            padding: 0.45rem 0.75rem;
+            font-size: 0.72rem;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Events */
+        .event-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            margin-top: 2rem;
+        }
+
+        .event-list article {
+            border: 1px solid rgba(59, 42, 31, 0.1);
+            padding: 1.5rem;
+            background: rgba(255, 250, 241, 0.6);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+        }
+
+        .event-list article:hover {
+            transform: translateY(-4px);
+            background: #fffaf1;
+        }
+
+        .event-list p {
+            margin-top: 0.6rem;
+            color: #6f5746;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .event-image {
+            margin-top: 1.2rem;
+            aspect-ratio: 4/3;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid rgba(59, 42, 31, 0.08);
+            box-shadow: 0 12px 24px rgba(59, 42, 31, 0.08);
+        }
+
+        /* Booking */
+        .booking {
+            background: #3b2a1f;
+            color: #fffaf1;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 2rem;
+            padding: 2.5rem 3rem;
+            margin: 2rem 0;
+        }
+
+        .booking h2 {
+            font-size: 1.8rem;
+            max-width: 16ch;
+        }
+
+        .booking .button {
+            background: #dcc8ab;
+            color: #3b2a1f;
+            padding: 0.9rem 2rem;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-card {
+            border: 1px solid rgba(59, 42, 31, 0.1);
+            padding: 1.8rem;
+            background: rgba(255, 250, 241, 0.6);
+            display: flex;
+            gap: 1.2rem;
+            align-items: flex-start;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 0.4rem;
+        }
+
+        .contact-card p {
+            color: #6f5746;
+            line-height: 1.55;
+        }
+
+        .open-hours {
+            margin-top: 1rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(59, 42, 31, 0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #3b2a1f;
+            color: #fffaf1;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .footer a {
+            color: #dcc8ab;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer p {
+            font-size: 0.85rem;
+            color: rgba(255, 250, 241, 0.7);
+            margin-top: 0.3rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 900px) {
+            .hero, .about-grid, .menu-header, .menu-layout, .values, .event-list, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero {
+                min-height: auto;
+            }
+            h1 {
+                font-size: 2.8rem;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            .booking {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 2rem;
+            }
+            .nav {
+                flex-direction: column;
+            }
+            .brand {
+                min-width: 0;
+                justify-content: center;
+            }
+            .logo-icon {
+                width: 68px;
+                height: 68px;
+            }
+            .logo-icon svg {
+                width: 52px;
+                height: 52px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.2rem;
+            }
+            .menu-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .menu-item span {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#" class="brand">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="The Derbyshire Pantry logo">
+                            <circle cx="36" cy="36" r="31" fill="none" stroke="#DCC8AB" stroke-width="1.4"/>
+                            <path d="M22.5 34.5C22.5 31.7 24.7 29.5 27.5 29.5H43.5C46.3 29.5 48.5 31.7 48.5 34.5V42C48.5 49.2 42.7 55 35.5 55C28.3 55 22.5 49.2 22.5 42V34.5Z" fill="#DCC8AB"/>
+                            <path d="M48.5 36.2H53.2C56.1 36.2 58.4 38.5 58.4 41.4C58.4 44.3 56.1 46.6 53.2 46.6H48.5" stroke="#FFF7E8" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M29 25C27.4 22.8 27.6 20.9 29.6 18.8M36 25C34.4 22.8 34.7 20.7 36.8 18.6M43 25C41.5 22.9 41.6 20.9 43.6 18.8" stroke="#FFF7E8" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M18 53C22 47 22 41 18 35" stroke="#DCC8AB" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M54 53C50 47 50 41 54 35" stroke="#DCC8AB" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M14.8 37.5L18 35L21.2 37.5M14.8 43L18 40.6L21.2 43M14.8 48.5L18 46L21.2 48.5" stroke="#FFF7E8" stroke-width="1.2" stroke-linecap="round"/>
+                            <path d="M50.8 37.5L54 35L57.2 37.5M50.8 43L54 40.6L57.2 43M50.8 48.5L54 46L57.2 48.5" stroke="#FFF7E8" stroke-width="1.2" stroke-linecap="round"/>
+                            <text x="36" y="15" text-anchor="middle" fill="#DCC8AB" font-size="6.4" font-family="Montserrat, Arial" font-weight="700" letter-spacing="1.1">PANTRY</text>
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        The Derbyshire Pantry
+                        <span>CAFÉ · DELI · COMMUNITY</span>
+                    </div>
+                </a>
+                <div class="nav-links">
+                    <a href="#">Home</a>
+                    <a href="#about">About Us</a>
+                    <a href="#menu">Menu</a>
+                    <a href="#events">Events</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <a href="#booking" class="nav-cta">Book a Table</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Hero -->
+            <section class="hero">
+                <div>
+                    <p class="eyebrow">Speciality coffee · artisan deli · community evenings</p>
+                    <h1>A refined Derbyshire pantry for coffee, deli food, and slow evenings.</h1>
+                    <p class="hero-lede">Enjoy award-winning coffee, handmade sandwiches, seasonal pastries, and cosy tables designed for locals, visitors, and weekend catch-ups.</p>
+                    <div class="hero-actions">
+                        <a href="#booking" class="button primary">Book a Table</a>
+                        <a href="#menu" class="button secondary">View Menu</a>
+                    </div>
+                </div>
+                <div class="image-frame hero-image">
+                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=85" alt="Modern coffee shop interior">
+                </div>
+            </section>
+
+            <!-- About -->
+            <section id="about" class="section">
+                <div class="about-grid">
+                    <div>
+                        <p class="eyebrow">Our Business</p>
+                        <h2>Rooted in Derbyshire. Built around craft, comfort, and local produce.</h2>
+                    </div>
+                    <div class="story">
+                        <p>The Derbyshire Pantry is a premium café and delicatessen inspired by Derbyshire’s local food culture. It brings together carefully brewed coffee, honest service, and a deli counter filled with handmade food worth lingering over.</p>
+                        <p>The concept is simple: serve high-quality coffee, artisan deli products, and warm community experiences. Every cup, sandwich, platter, and pastry is shaped by fresh ingredients and relationships with local suppliers.</p>
+                    </div>
+                </div>
+                <div class="values">
+                    <article>
+                        <h3>☕ Quality coffee</h3>
+                        <p>Freshly ground beans, careful brewing, and a smooth everyday cup.</p>
+                    </article>
+                    <article>
+                        <h3>🥪 Artisan deli</h3>
+                        <p>Small-batch sandwiches, platters, pastries, and savoury deli favourites.</p>
+                    </article>
+                    <article>
+                        <h3>📍 Local connection</h3>
+                        <p>Local suppliers, familiar faces, and a space that feels easy to return to.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Menu -->
+            <section id="menu" class="section">
+                <div class="menu-header">
+                    <div>
+                        <p class="eyebrow">Menu</p>
+                        <h2>Coffee, deli favourites, and seasonal treats made properly.</h2>
+                    </div>
+                    <p style="color:#6f5746; line-height:1.5;">A focused menu for morning coffee, working lunches, and relaxed weekend grazing.</p>
+                </div>
+                <div class="menu-layout">
+                    <!-- 左边：咖啡饮品 - 修复布局，加内边距和间距 -->
+                    <div class="menu-panel">
+                        <h3>Coffee drinks</h3>
+                        <p class="menu-panel-intro">Balanced house blends, carefully sourced single origins, and barista-made favourites for everyday drinking.</p>
+                        <div class="menu-item"><div class="menu-item-top"><strong>Latte</strong><span class="menu-price">£3.90</span></div><span>Double espresso, silky milk, and a soft latte-art finish.</span></div>
+                        <div class="menu-item"><div class="menu-item-top"><strong>Pour-over</strong><span class="menu-price">£4.20</span></div><span>Single-origin beans brewed by hand for clean, bright flavour.</span></div>
+                        <div class="menu-item"><div class="menu-item-top"><strong>Cappuccino</strong><span class="menu-price">£3.80</span></div><span>Classic espresso, textured milk, and a fine cocoa finish.</span></div>
+                        <div class="menu-item"><div class="menu-item-top"><strong>Flat White</strong><span class="menu-price">£3.70</span></div><span>Rich ristretto base with velvety microfoam.</span></div>
+                        <div class="menu-item"><div class="menu-item-top"><strong>Espresso</strong><span class="menu-price">£2.90</span></div><span>Short, bold, balanced, and freshly extracted.</span></div>
+                        <p class="menu-note">Add oat milk or almond milk on request. Decaf and iced options are available throughout the day.</p>
+                    </div>
+                    <!-- 右上图片 -->
+                    <div class="image-frame menu-img">
+                        <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=85" alt="Latte art">
+                        <div class="menu-img-label">Barista favourites</div>
+                    </div>
+                    <!-- 左下图片 -->
+                    <div class="image-frame menu-img">
+                        <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=85" alt="Artisan sandwich">
+                        <div class="menu-img-label">Fresh deli selection</div>
+                    </div>
+                    <!-- 右边：熟食 -->
+                    <div class="menu-panel olive">
+                        <h3>Deli counter</h3>
+                        <p class="menu-panel-intro">Small-batch counter food prepared with local produce, handmade bakes, and simple seasonal ingredients.</p>
+                        <div class="menu-item"><div class="menu-item-top"><strong>Handmade sandwiches</strong><span class="menu-price">£6.80</span></div><span>Fresh bread, British cheeses, roasted vegetables, and cured meats.</span></div>
+                        <div class="menu-item"><div class="menu-item-top"><strong>Cheese platters</strong><span class="menu-price">£9.50</span></div><span>Regional cheeses served with chutneys, fruit, and crackers.</span></div>
+                        <div class="menu-item"><div class="menu-item-top"><strong>Pastries</strong><span class="menu-price">£3.40</span></div><span>Buttery croissants, fruit Danish, and weekend-baked specials.</span></div>
+                        <div class="menu-item"><div class="menu-item-top"><strong>Soup of the day</strong><span class="menu-price">£5.90</span></div><span>Seasonal vegetables, fresh herbs, and a crusty roll.</span></div>
+                        <div class="menu-item"><div class="menu-item-top"><strong>Charcuterie board</strong><span class="menu-price">£11.80</span></div><span>Cured meats, pickles, olives, and artisan bread.</span></div>
+                        <p class="menu-note">Vegetarian-friendly choices are available daily, and sharing boards can be pre-ordered for evening gatherings.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Events -->
+            <section id="events" class="section">
+                <p class="eyebrow">Events</p>
+                <h2 style="margin-bottom: 1.5rem;">Gather after hours at the pantry.</h2>
+                <div class="event-list">
+                    <article>
+                        <h3>🎵 Small concerts</h3>
+                        <p>Intimate acoustic sets from local musicians, served with warm lighting, good coffee, and a short seasonal menu.</p>
+                        <div class="event-image">
+                            <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=700&q=85" alt="Local acoustic concert with guitar">
+                        </div>
+                    </article>
+                    <article>
+                        <h3>🍷 Tasting evenings</h3>
+                        <p>Guided coffee, cheese, and deli-board tastings with local producers, makers, and pantry favourites.</p>
+                        <div class="event-image">
+                            <img src="https://images.unsplash.com/photo-1547595628-c61a29f496f0?auto=format&fit=crop&w=700&q=85" alt="Cheese and wine tasting board">
+                        </div>
+                    </article>
+                    <article>
+                        <h3>🥐 Baking workshops</h3>
+                        <p>Hands-on croissant and sourdough sessions with our baker — relaxed, practical, and beginner-friendly.</p>
+                        <div class="event-image">
+                            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=85" alt="Freshly baked bread for a baking workshop">
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Booking -->
+            <section id="booking" class="section booking">
+                <div>
+                    <p class="eyebrow" style="color:#dcc8ab;">Reservations</p>
+                    <h2>Book a table for coffee, lunch, or a pantry evening.</h2>
+                    <p style="margin-top: 0.6rem; opacity: 0.8;">For evening events, booking at least 24 hours in advance is recommended.</p>
+                </div>
+                <a href="mailto:contact@thederbyshirepantry.co.uk?subject=Table%20booking%20request" class="button">Book a Table →</a>
+            </section>
+
+            <!-- Contact -->
+            <section id="contact" class="section">
+                <div class="contact-grid">
+                    <div>
+                        <p class="eyebrow">Contact</p>
+                        <h2>Find us in Derbyshire.</h2>
+                    </div>
+                    <div class="contact-card">
+                        <div style="font-size: 1.5rem;">📍</div>
+                        <div>
+                            <h3>Derbyshire, United Kingdom</h3>
+                            <p>Serving locals and visitors across Derbyshire with speciality coffee, handmade deli food, and seasonal evening gatherings.</p>
+                            <div class="open-hours">
+                                <strong>Opening hours</strong><br>
+                                Mon–Sat: 8am – 6pm<br>
+                                Sunday: 9am – 4pm
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div>
+                <span style="font-weight: 700; font-size: 1rem;">The Derbyshire Pantry</span>
+                <p>Speciality coffee, artisan deli products, and community-led evenings in Derbyshire.</p>
+            </div>
+            <a href="mailto:contact@thederbyshirepantry.co.uk">✉️ contact@thederbyshirepantry.co.uk</a>
+        </div>
+    </footer>
+</body>
+</html>
